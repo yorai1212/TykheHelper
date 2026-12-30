@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TykheHelper — Card Trade, Sell & Merge Tool</title>
+  <meta name="description" content="Fast dark-mode Discord command builder, credit calculator, trade balancer, and merge helper for the Tykhe card bot." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body data-glow="soft">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="rarity-legend" aria-label="Star rarity credit values">
+        <div class="rarity-pills-row">
+          <span class="rarity-pill rarity-1" title="Gray Star — 10 Credits">10★ <span class="tier-count" id="countTier1"></span></span>
+          <span class="rarity-pill rarity-2" title="Green Star — 20 Credits">20★ <span class="tier-count" id="countTier2"></span></span>
+          <span class="rarity-pill rarity-3" title="Blue Star — 40 Credits">40★ <span class="tier-count" id="countTier3"></span></span>
+          <span class="rarity-pill rarity-4" title="Orange (Legendary) Star — 80 Credits">80★ <span class="tier-count" id="countTier4"></span></span>
+          <span class="rarity-pill rarity-5" title="Purple (Max) Star — 160 Credits">160★ <span class="tier-count" id="countTier5"></span></span>
+        </div>
+        <span class="legend-caption">Rarity Credits (Gray · Green · Blue · Orange · Purple)</span>
+      </div>
+
+      <div class="brand-center">
+        <h1 class="brand-title">TykheHelper</h1>
+        <span class="brand-subtitle">Trade · Sell · Merge</span>
+      </div>
+
+      <div class="header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <!-- CONTROL BAR -->
+    <section class="glass-panel control-bar" aria-label="Command Controls">
+      <div class="control-top-row">
+        <div>
+          <div class="field-label">Command Mode</div>
+          <div class="glass-inset mode-group" role="tablist" aria-label="Command Type">
+            <button type="button" class="mode-btn is-active" data-mode="gift" role="tab" aria-selected="true">GIFT</button>
+            <button type="button" class="mode-btn" data-mode="sell" role="tab" aria-selected="false">SELL</button>
+            <button type="button" class="mode-btn" data-mode="merge" role="tab" aria-selected="false">MERGE</button>
+          </div>
+        </div>
+
+        <div id="recipientWrap" class="recipient-wrap">
+          <label for="recipientInput" class="field-label">
+            <span>Recipient (Username or ID)</span>
+            <span id="recipientPreview" class="field-hint"></span>
+          </label>
+          <div class="glass-inset recipient-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input id="recipientInput" type="text" placeholder="@username or Discord User ID" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="control-right-tools">
+          <button id="compareToggleBtn" type="button" class="glass-inset compare-pill-btn" aria-pressed="true" title="Toggle side-by-side trade comparison">
+            <span>Compare</span>
+            <span id="compareTrack" class="switch-track is-on">
+              <span class="switch-knob"></span>
+            </span>
+          </button>
+
+          <button id="settingsOpenBtn" type="button" class="glass-inset icon-btn" title="Settings" aria-label="Open Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <a href="https://github.com/yorai1212/TykheHelper" target="_blank" rel="noopener noreferrer" class="glass-inset icon-btn" title="View on GitHub" aria-label="View TykheHelper on GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.649.5.5 5.649.5 12c0 5.084 3.292 9.397 7.863 10.918.575.106.785-.25.785-.555 0-.273-.01-.998-.015-1.958-3.198.695-3.873-1.541-3.873-1.541-.523-1.328-1.277-1.682-1.277-1.682-1.044-.714.079-.699.079-.699 1.155.081 1.763 1.186 1.763 1.186 1.026 1.758 2.693 1.25 3.349.956.104-.743.402-1.25.731-1.538-2.553-.29-5.238-1.276-5.238-5.682 0-1.255.448-2.281 1.184-3.085-.119-.29-.513-1.459.112-3.042 0 0 .966-.309 3.164 1.178a11.01 11.01 0 0 1 2.881-.387c.977.004 1.962.132 2.881.387 2.196-1.487 3.161-1.178 3.161-1.178.627 1.583.233 2.752.114 3.042.737.804 1.183 1.83 1.183 3.085 0 4.417-2.69 5.389-5.252 5.673.413.356.781 1.058.781 2.132 0 1.54-.014 2.782-.014 3.16 0 .308.207.667.791.554C20.213 21.392 23.5 17.081 23.5 12 23.5 5.649 18.351.5 12 .5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="control-category-row">
+        <div class="category-header-row">
+          <span class="field-label" style="margin-bottom:0;">Category</span>
+        </div>
+        <div id="categoryList" class="category-row"></div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <main id="workspace" class="workspace">
+      <!-- YOUR CARDS PANEL -->
+      <section class="glass-panel card-panel">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 id="yourPanelTitle" class="panel-title">Your Cards</h2>
+            <span id="yourMeta" class="panel-meta">— 0 Cards · 0 Credits</span>
+          </div>
+          <div class="panel-actions">
+            <button id="undoYourBtn" type="button" class="btn-ghost btn-undo is-hidden" title="Restore the cards you just cleared">↺ Undo clear</button>
+            <button id="clearYourBtn" type="button" class="btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <textarea
+          id="yourTextarea"
+          class="card-textarea"
+          spellcheck="false"
+          placeholder="Cards they want (from you):&#10;:4_star: - Scarlet Witch (Wanda Maximoff) - Destiny - 4521&#10;:3_star: - Peter Parker - Cemetery - 1522&#10;:3_star: - Thanos - Battle of Titan - 18088"
+        ></textarea>
+
+        <div id="yourParsedList" class="parsed-section" aria-live="polite"></div>
+
+        <div class="glass-inset subtotal-bar">
+          <span class="subtotal-label" id="yourSubtotalLabel">Your Subtotal</span>
+          <span class="subtotal-val" id="yourSubtotal">0 Credits</span>
+        </div>
+      </section>
+
+      <!-- THEIR CARDS PANEL (Compare Mode) -->
+      <section id="theirPanel" class="glass-panel-blue card-panel their-panel">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Their Cards</h2>
+            <span id="theirMeta" class="panel-meta">— 0 Cards · 0 Credits</span>
+          </div>
+          <div class="panel-actions">
+            <button id="undoTheirBtn" type="button" class="btn-ghost btn-undo is-hidden" title="Restore the cards you just cleared">↺ Undo clear</button>
+            <button id="clearTheirBtn" type="button" class="btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <textarea
+          id="theirTextarea"
+          class="card-textarea"
+          spellcheck="false"
+          placeholder="Cards you want (from them):&#10;:1_star: - Scarlet Witch (Wanda Maximoff) - Rebirth - 2331&#10;:4_star: - Doctor Strange (Stephen Strange) - Confronting Wanda - 9729&#10;:1_star: - Maria Hill - Snapped - 9815"
+        ></textarea>
+
+        <div id="theirParsedList" class="parsed-section" aria-live="polite"></div>
+
+        <div class="glass-inset subtotal-bar">
+          <span class="subtotal-label">Their Subtotal</span>
+          <span class="subtotal-val" id="theirSubtotal">0 Credits</span>
+        </div>
+      </section>
+
+      <!-- TRADE BALANCE STRIP (Compare Mode) -->
+      <div id="balanceBridge" class="balance-bridge" aria-live="polite">
+        <div class="bridge-line" aria-hidden="true"></div>
+        <div class="bridge-content">
+          <div id="balanceBadge" class="balance-badge is-empty">Paste both sides</div>
+          <span id="balanceSub" class="balance-sub">Equal stars = Fair trade</span>
+        </div>
+      </div>
+
+      <!-- MERGE PREVIEW PANEL (Merge Mode) -->
+      <section id="mergePanel" class="glass-panel-blue card-panel merge-panel">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Merge Preview</h2>
+            <span id="mergeMeta" class="panel-meta">— 0 Merges Ready</span>
+          </div>
+        </div>
+        <div id="mergePreviewList" class="parsed-section" style="max-height: 380px;"></div>
+        <div class="glass-inset subtotal-bar">
+          <span class="subtotal-label">Mergeable Cards</span>
+          <span class="subtotal-val" id="mergeSubtotal">0 Pairs</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- OUTPUT COMMANDS PANEL -->
+    <section class="glass-panel output-panel" aria-label="Generated Discord Commands">
+      <div class="output-head">
+        <div class="output-title-group">
+          <h2 class="panel-title">Ready-to-Paste Discord Commands</h2>
+          <span id="outputStatusPill" class="status-pill">0 lines</span>
+        </div>
+        <div class="panel-actions">
+          <button id="resetCopiedBtn" type="button" class="btn-ghost" style="display:none;">Reset Checkmarks</button>
+          <button id="copyAllBtn" type="button" class="btn-neon-pink copy-line-btn" style="display:none;">Copy All</button>
+        </div>
+      </div>
+
+      <div id="outputWarning" class="output-warning is-hidden" role="alert"></div>
+
+      <div id="commandsList" class="commands-list">
+        <div class="empty-hint">
+          Paste cards above to generate gift command(s) (5 cards max per line).
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="glass-panel modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle" class="modal-title">Settings</h2>
+        <button id="settingsCloseBtn" type="button" class="btn-ghost" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <label for="botMentionInput" class="field-label" style="margin-bottom:0;">Bot Mention / ID</label>
+        <div class="setting-input-row">
+          <input id="botMentionInput" type="text" class="setting-input" placeholder="@Tykhe#9387 or <@BOT_ID>" />
+          <button id="resetBotMentionBtn" type="button" class="btn-ghost setting-reset-btn" title="Reset back to @Tykhe#9387">↺ Reset</button>
+        </div>
+        <span class="legend-caption">Default is <code>@Tykhe#9387</code>. You can also paste Discord's bot ID mention like <code>&lt;@1234567890&gt;</code>.</span>
+      </div>
+
+      <div class="setting-row">
+        <span class="field-label" style="margin-bottom:0;">Neon Pink Glow Intensity</span>
+        <div class="seg-row" id="glowSeg">
+          <button type="button" class="btn-ghost is-active" data-glow="soft">Soft</button>
+          <button type="button" class="btn-ghost" data-glow="normal">Balanced</button>
+          <button type="button" class="btn-ghost" data-glow="vivid">Extra Pink</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>
